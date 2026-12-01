@@ -1,0 +1,7 @@
+/* Feednetic admin — entry CSS */
+@import './tokens.css';
+@import './shell.css';
+@import './components/components.css';
+@import './posts.css';
+@import './dashboard.css';
+@import './legacy.css';

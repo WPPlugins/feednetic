@@ -1,0 +1,828 @@
+/*
+ * Columns per device (Layout → Columns: desktop / tablet / mobile). The device
+ * is the visitor's screen: mobile < 600px, tablet 600–1023px, desktop ≥ 1024px.
+ * Grid and carousel read the resolved --feednetic-columns.
+ *
+ * The editor preview frame is narrower than a real desktop screen (and exactly
+ * 768px for "Tablet"), so it names the device on <html data-feednetic-device>
+ * and that wins over the screen width.
+ *
+ * The device count is the user's setting; the feed's own width caps it so a
+ * tile is never narrower than ~120px (desktop 3 in a 300px sidebar → 2
+ * columns, in a 200px sidebar → 1). Grid: auto-fill with a 120px minimum
+ * track (exact for any gap). Carousel: --feednetic-columns-cap from the
+ * container steps below (computed for the default 8px gap).
+ */
+.feednetic-feed {
+	--feednetic-columns: var(--feednetic-columns-mobile, 1);
+}
+
+@media (min-width: 600px) {
+	.feednetic-feed {
+		--feednetic-columns: var(--feednetic-columns-tablet, 2);
+	}
+}
+
+@media (min-width: 1024px) {
+	.feednetic-feed {
+		--feednetic-columns: var(--feednetic-columns-desktop, 3);
+	}
+}
+
+html[data-feednetic-device="mobile"] .feednetic-feed {
+	--feednetic-columns: var(--feednetic-columns-mobile, 1);
+}
+
+html[data-feednetic-device="tablet"] .feednetic-feed {
+	--feednetic-columns: var(--feednetic-columns-tablet, 2);
+}
+
+html[data-feednetic-device="desktop"] .feednetic-feed {
+	--feednetic-columns: var(--feednetic-columns-desktop, 3);
+}
+
+.feednetic-feed {
+	container-type: inline-size;
+	font-family: inherit;
+	color: inherit;
+	--feednetic-button-bg: #1F1F23;
+	--feednetic-button-text: #fff;
+	--feednetic-button-secondary-border: #D1D5DB;
+	--feednetic-overlay: rgba(0, 0, 0, 0.55);
+}
+
+/* ── Grid ──────────────────────────────────────────────────────────────── */
+
+.feednetic-grid {
+	display: grid;
+	gap: var(--feednetic-gap, 8px);
+	/*
+	 * At most --feednetic-columns tracks, each at least 120px: the minimum
+	 * track is the larger of 120px and the width of one of N equal columns
+	 * (−0.1px against rounding), so a wide feed gets exactly N and a narrow
+	 * one as many 120px+ tiles as fit.
+	 */
+	grid-template-columns: repeat(
+		auto-fill,
+		minmax(
+			max(
+				120px,
+				calc(
+					(100% - (var(--feednetic-columns, 1) - 1) * var(--feednetic-gap, 8px))
+					/ var(--feednetic-columns, 1) - 0.1px
+				)
+			),
+			1fr
+		)
+	);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* ── Post item (shared by grid + carousel) ──────────────────────────────── */
+
+.feednetic-post {
+	position: relative;
+	overflow: hidden;
+}
+
+/* Editor preview only: a post whose image is still downloading. */
+.feednetic-post__pending {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	aspect-ratio: 1;
+	padding: 8px;
+	box-sizing: border-box;
+	border-radius: var(--feednetic-radius, 6px);
+	background: #f3f4f6;
+	color: #6b7280;
+	font-size: 12px;
+	line-height: 1.3;
+	text-align: center;
+}
+
+.feednetic-post__spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	opacity: 0.7;
+	animation: feednetic-spin 0.9s linear infinite;
+}
+
+@keyframes feednetic-spin {
+	to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.feednetic-post__spinner { animation-duration: 2.5s; }
+}
+
+.feednetic-post__image-link {
+	display: block;
+	position: relative;
+	aspect-ratio: 1;
+	overflow: hidden;
+	background: #f0f0f0;
+	border-radius: var(--feednetic-radius, 6px);
+}
+
+.feednetic-post__image-link picture,
+.feednetic-post__image-link img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/*
+ * Text-only post (e.g. a Facebook status): a tile like the image tiles — same
+ * square size and radius — with a subtle background, the network badge and a
+ * few lines of text ending in "…".
+ */
+.feednetic-post__text-card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	position: relative;
+	aspect-ratio: 1;
+	overflow: hidden;
+	padding: 16px;
+	border-radius: var(--feednetic-radius, 6px);
+	background: #F3F4F6;
+	color: #1F2937;
+	text-decoration: none;
+	transition: background-color 0.15s;
+}
+
+.feednetic-post__text-card:hover,
+.feednetic-post__text-card:focus-visible {
+	background: #E5E7EB;
+	color: #1F2937;
+	text-decoration: none;
+}
+
+.feednetic-post__text-card:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.feednetic-post__text-card .feednetic-post__text-card-badge {
+	/* Not the header's avatar badge: in the flow, top left, no ring. */
+	position: static;
+	flex-shrink: 0;
+	display: block;
+	border-radius: 50%;
+	box-shadow: none;
+	background: none;
+}
+
+.feednetic-post__text-card-body {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 6;
+	overflow: hidden;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.feednetic-post__text-card .feednetic-post__link-icon {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	opacity: 0.6;
+}
+
+.feednetic-post__caption {
+	padding: 8px 0 0;
+	font-size: 0.875em;
+	line-height: 1.4;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+/* Play button badge for video posts — top-left corner */
+.feednetic-post__play {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	width: 20px;
+	height: 20px;
+	background: rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(4px);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+}
+
+.feednetic-post__play::after {
+	content: '';
+	display: block;
+	width: 0;
+	height: 0;
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+	border-left: 8px solid rgba(255, 255, 255, 0.95);
+	margin-left: 2px;
+}
+
+/* Multi-image carousel icon badge */
+.feednetic-post__count {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 20px;
+	height: 20px;
+	background: rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(4px);
+	color: #fff;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+}
+
+/* ── Load more ─────────────────────────────────────────────────────────── */
+
+.feednetic-load-more-wrapper {
+	text-align: center;
+	margin-top: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.feednetic-load-more {
+	cursor: pointer;
+	padding: 8px 16px;
+	border: 1px solid #D1D5DB;
+	background: #ffffff;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: #374151;
+	border-radius: 8px;
+	box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.feednetic-load-more:hover {
+	background: #F9FAFB;
+	border-color: #9CA3AF;
+}
+
+.feednetic-load-more:disabled,
+.feednetic-load-more--loading {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+/* ── Empty state ───────────────────────────────────────────────────────── */
+
+.feednetic-empty-state {
+	padding: 1em;
+	border: 1px dashed #ccc;
+	color: #666;
+	font-size: 0.875em;
+}
+
+/* ── Carousel ──────────────────────────────────────────────────────────── */
+
+.feednetic-carousel {
+	position: relative;
+	/* Let buttons overflow the track edge by half their width (22px) */
+	padding-inline: 22px;
+}
+
+.feednetic-carousel__track {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	gap: var(--feednetic-gap, 8px);
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.feednetic-carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+.feednetic-carousel__track:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/*
+ * Slide width = (track width - total gap) / columns.
+ * We subtract (N-1) gaps from 100% to prevent the last partial slide
+ * from being cut at the container edge.
+ */
+/* Slides per view: the device count, capped so a slide stays ≥ ~120px. */
+.feednetic-carousel {
+	--feednetic-columns-cap: 8;
+	--feednetic-slides: min(var(--feednetic-columns, 1), var(--feednetic-columns-cap));
+}
+
+/* k slides need k × 120px + (k − 1) × 8px. */
+@container (width < 1016px) { .feednetic-carousel { --feednetic-columns-cap: 7; } }
+@container (width < 888px) { .feednetic-carousel { --feednetic-columns-cap: 6; } }
+@container (width < 760px) { .feednetic-carousel { --feednetic-columns-cap: 5; } }
+@container (width < 632px) { .feednetic-carousel { --feednetic-columns-cap: 4; } }
+@container (width < 504px) { .feednetic-carousel { --feednetic-columns-cap: 3; } }
+@container (width < 376px) { .feednetic-carousel { --feednetic-columns-cap: 2; } }
+@container (width < 248px) { .feednetic-carousel { --feednetic-columns-cap: 1; } }
+
+.feednetic-carousel__track .feednetic-post {
+	flex: 0 0 calc(
+		(100% - (var(--feednetic-slides) - 1) * var(--feednetic-gap, 8px))
+		/ var(--feednetic-slides)
+	);
+	scroll-snap-align: start;
+}
+
+.feednetic-carousel__btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+	background: #fff;
+	color: #333;
+	border: none;
+	cursor: pointer;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	font-size: 1.25rem;
+	line-height: 1;
+	padding: 0;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+	transition: opacity 0.2s, box-shadow 0.2s;
+}
+
+.feednetic-carousel__btn:hover {
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* Buttons sit centered on the track edge (half inside, half outside) */
+.feednetic-carousel__btn--prev {
+	left: 0;
+}
+
+.feednetic-carousel__btn--next {
+	right: 0;
+}
+
+.feednetic-carousel__btn:disabled {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* ── Lightbox ──────────────────────────────────────────────────────────── */
+
+.feednetic-lb {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	background: rgba(0, 0, 0, 0.9);
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.feednetic-lb--open {
+	display: flex;
+}
+
+.feednetic-lb__panel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	box-sizing: border-box;
+	max-width: min(92vw, 1100px);
+	max-height: 94vh;
+	overflow: auto;
+	padding: 16px 16px 20px;
+	border-radius: 12px;
+	background: #111; /* fully opaque: nothing behind shows through */
+	color: #fff;
+}
+
+.feednetic-lb__img-wrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.feednetic-lb__img {
+	display: block;
+	max-width: 100%;
+	max-height: 70vh;
+	object-fit: contain;
+	transition: opacity 180ms ease-out;
+}
+
+/* Next image still loading: the old one goes at once, a spinner holds the place. */
+.feednetic-lb--loading .feednetic-lb__img {
+	opacity: 0;
+	transition: none;
+}
+
+.feednetic-lb--loading .feednetic-lb__img-wrap {
+	min-width: min(320px, 80vw);
+	min-height: min(320px, 50vh);
+}
+
+.feednetic-lb__spinner {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 32px;
+	height: 32px;
+	margin: -16px 0 0 -16px;
+	border: 3px solid rgba(255, 255, 255, 0.35);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: feednetic-lb-spin 0.8s linear infinite;
+}
+
+.feednetic-lb__spinner[hidden],
+.feednetic-lb__error[hidden],
+.feednetic-lb__error-link[hidden] {
+	display: none;
+}
+
+@keyframes feednetic-lb-spin {
+	to { transform: rotate(360deg); }
+}
+
+.feednetic-lb__error {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: min(320px, 80vw);
+	min-height: min(240px, 40vh);
+	padding: 24px;
+	box-sizing: border-box;
+	color: rgba(255, 255, 255, 0.85);
+	text-align: center;
+}
+
+.feednetic-lb__error-text {
+	margin: 0;
+	font-size: 0.9375rem;
+}
+
+.feednetic-lb__error-link {
+	color: #fff;
+	font-size: 0.8125rem;
+	text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.feednetic-lb__img { transition: none; }
+	.feednetic-lb__spinner { animation-duration: 2.5s; }
+}
+
+.feednetic-lb__close {
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	border: none;
+	cursor: pointer;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	font-size: 1.25rem;
+	line-height: 1;
+	padding: 0;
+	z-index: 1;
+}
+
+.feednetic-lb__prev,
+.feednetic-lb__next {
+	position: fixed;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	border: none;
+	cursor: pointer;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	font-size: 1.5rem;
+	line-height: 1;
+	padding: 0;
+	z-index: 1;
+}
+
+.feednetic-lb__prev {
+	left: 16px;
+}
+
+.feednetic-lb__next {
+	right: 16px;
+}
+
+.feednetic-lb__prev:disabled,
+.feednetic-lb__next:disabled {
+	opacity: 0.25;
+	cursor: default;
+}
+
+.feednetic-lb__counter {
+	color: #fff;
+	font-size: 0.875rem;
+	background: rgba(0, 0, 0, 0.55);
+	padding: 3px 10px;
+	border-radius: 4px;
+	white-space: nowrap;
+	min-height: 1.5em;
+}
+
+/* Video in the lightbox: its thumbnail with a play mark (the player loads
+   only on the network, via "Watch on …"). */
+/* Text-only post in the lightbox: its text where the image would be. */
+.feednetic-lb__text {
+	box-sizing: border-box;
+	max-width: min(560px, 90vw);
+	max-height: 70vh;
+	overflow: auto;
+	padding: 32px;
+	border-radius: 8px;
+	background: #fff;
+	color: #1F2937;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.feednetic-lb__text[hidden],
+.feednetic-lb__img[hidden] {
+	display: none;
+}
+
+.feednetic-lb--video .feednetic-lb__img-wrap::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 64px;
+	height: 64px;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") center / 28px no-repeat;
+	pointer-events: none;
+}
+
+/* Album post: which photo of the post ("2 / 4"); the counter above counts posts. */
+.feednetic-lb__photo {
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+
+.feednetic-lb__photo[hidden] {
+	display: none;
+}
+
+.feednetic-lb__meta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	text-align: center;
+	max-width: 90vw;
+	color: #fff;
+}
+
+.feednetic-lb__caption {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	max-height: 4.5em;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.feednetic-lb__view-link {
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 0.75rem;
+	text-decoration: underline;
+}
+
+.feednetic-lb__view-link:hover {
+	color: #fff;
+}
+
+/* ── prefers-reduced-motion ─────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+	.feednetic-carousel__track {
+		scroll-behavior: auto;
+	}
+
+	.feednetic-carousel__btn {
+		transition: none;
+	}
+}
+
+/* ── Feed header ────────────────────────────────────────────────────────── */
+
+.feednetic-feed-header {
+	padding-bottom: 16px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid #F3F4F6;
+}
+
+/* Single-account header */
+.feednetic-header-single {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.feednetic-header-single__avatar {
+	position: relative;
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: #f0f0f0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ── Avatar initials fallback (PHP template) ─────────────────────────────── */
+
+.feednetic-avatar-initials {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: #e2e8f0;
+	color: #475569;
+	font-weight: 600;
+	font-size: 1.2rem;
+	line-height: 1;
+}
+
+.feednetic-avatar-initials--sm { font-size: 0.875rem; }
+
+.feednetic-header-single__avatar img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.feednetic-header-single__meta {
+	flex: 1;
+	min-width: 0;
+}
+
+.feednetic-header-single__name {
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.3;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.feednetic-header-single__handle {
+	font-size: 0.875rem;
+	opacity: 0.65;
+	margin-top: 2px;
+}
+
+
+.feednetic-header-single__bio {
+	font-size: 0.875rem;
+	line-height: 1.4;
+	margin-top: 6px;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.feednetic-header-single__follow {
+	flex-shrink: 0;
+	align-self: center;
+}
+
+/*
+ * Narrow feeds (< 600px): stack the single-account header — avatar with the
+ * name / handle / stats on top (the name may wrap to two lines), the Follow
+ * button full width below, so nothing truncates or overlaps.
+ */
+@container (width < 600px) {
+	.feednetic-header-single {
+		flex-wrap: wrap;
+		align-items: center;
+		row-gap: 12px;
+	}
+
+	.feednetic-header-single__meta {
+		flex: 1 1 0;
+	}
+
+	.feednetic-header-single__name {
+		white-space: normal;
+		overflow-wrap: anywhere;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+
+	.feednetic-header-single__follow {
+		flex: 0 0 100%;
+		align-self: stretch;
+	}
+
+	.feednetic-header-single__follow .feednetic-follow-btn {
+		box-sizing: border-box;
+		width: 100%;
+	}
+}
+
+/* ── Network badge ──────────────────────────────────────────────────────── */
+
+/* Header avatar badge: the admin's brand badge (Render\NetworkBadge), with
+   the same 2px white ring so it reads on any avatar. */
+.feednetic-network-badge {
+	position: absolute;
+	right: -2px;
+	bottom: -2px;
+	display: block;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 0 2px #fff;
+	pointer-events: none;
+}
+
+/* ── Follow button ──────────────────────────────────────────────────────── */
+
+.feednetic-follow-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 8px 16px;
+	background: var(--feednetic-button-bg, #1F1F23);
+	color: var(--feednetic-button-text, #fff);
+	border-radius: 6px;
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	line-height: 1;
+	transition: opacity 0.15s;
+}
+
+.feednetic-follow-btn:hover,
+.feednetic-follow-btn:focus {
+	opacity: 0.82;
+	color: var(--feednetic-button-text, #fff);
+	text-decoration: none;
+}
+
+.feednetic-follow-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: var(--feednetic-gap, 8px);
+	justify-content: center;
+}
+

@@ -1,0 +1,1865 @@
+# Copyright (C) 2026 Feednetic
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Feednetic 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/feednetic\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-16T12:42:57+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: feednetic\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: feednetic.php
+#: src/Admin/AdminPage.php:49
+#: src/Admin/AdminPage.php:50
+msgid "Feednetic"
+msgstr ""
+
+#. Description of the plugin
+#: feednetic.php
+msgid "Display Instagram and Facebook feeds on your WordPress site."
+msgstr ""
+
+#. Author URI of the plugin
+#: feednetic.php
+msgid "https://feednetic.io"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:37
+msgid "Suggested text:"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:41
+msgid "Feednetic shows posts from your own Instagram account or Facebook Page. It stores those posts, their images and the access token on your site; it does not collect data about visitors, set cookies or track them. Adapt the text below to how you use it."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:46
+msgid "Embedded social media posts"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:48
+msgid "Our website shows posts from our Instagram and/or Facebook accounts. The posts and their images are stored on and delivered from our own website, so viewing them does not send your data to Instagram or Facebook."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:53
+msgid "When you click a video, a \"View on Instagram\" or \"View on Facebook\" link or a Follow button, you are taken to, or a player is loaded from, Instagram or Facebook (Meta Platforms). Meta may then collect data such as your IP address, browser information and, if you are logged in, link the visit to your account."
+msgstr ""
+
+#. translators: %s: link to Meta's privacy policy.
+#: src/Admin/PrivacyPolicy.php:58
+#, php-format
+msgid "See %s."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:59
+msgid "Meta's Privacy Policy"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:62
+msgid "Connecting accounts (site administrators)"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:64
+msgid "To connect our Instagram account or Facebook Page, the Feednetic Connect service (feednetic.io) receives our website address and a one-time login code while an administrator connects. It does not store our posts or access tokens. Access tokens are stored encrypted in our website database."
+msgstr ""
+
+#. translators: 1: privacy policy link, 2: terms link.
+#: src/Admin/PrivacyPolicy.php:70
+#, php-format
+msgid "See the Feednetic %1$s and %2$s."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:71
+msgid "privacy policy"
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:72
+msgid "terms"
+msgstr ""
+
+#: src/Database/Migrator.php:90
+msgid "Reconnect needed: this account was connected with a method Feednetic no longer supports. Reconnect it to keep the feed updating."
+msgstr ""
+
+#: src/Integration/Block/FeedBlock.php:95
+msgid "Select a feed in the block settings."
+msgstr ""
+
+#: src/Integration/Block/FeedBlock.php:106
+msgid "Feed not found or is not published."
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:52
+#: build/block.js:1
+msgid "Feednetic Feed"
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:88
+#: build/admin.js:25
+#: build/admin.js:29
+#: build/block.js:1
+msgid "Feed"
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:96
+msgid "Select feed"
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:124
+msgid "Select a Feednetic feed in the widget settings."
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:154
+msgid "— Select a feed —"
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:162
+#: build/admin.js:9
+#: build/block.js:1
+msgid "Untitled feed"
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:165
+msgid "draft"
+msgstr ""
+
+#: src/Integration/Elementor/FeedneticWidget.php:183
+msgid "Edit this feed in Feednetic →"
+msgstr ""
+
+#. translators: %s = URL to feed editor
+#: src/Render/FeedRenderer.php:217
+#, php-format
+msgid "This Feednetic feed is a draft. <a href=\"%s\">Publish it</a> to show it here."
+msgstr ""
+
+#: src/Render/FeedRenderer.php:542
+msgid "Couldn’t load this image"
+msgstr ""
+
+#: src/Render/FeedRenderer.php:543
+msgid "Loading image…"
+msgstr ""
+
+#. translators: %d: feed id
+#: src/Repository/FeedRepository.php:393
+#: src/Rest/FeedsController.php:546
+#, php-format
+msgid "Feed #%d"
+msgstr ""
+
+#: src/Rest/ConnectController.php:216
+#: src/Rest/ConnectController.php:264
+msgid "The pages token is invalid or has expired."
+msgstr ""
+
+#: src/Rest/ConnectController.php:280
+msgid "No matching pages were found for the given page IDs."
+msgstr ""
+
+#: src/Rest/DashboardController.php:381
+msgid "Missing parameter: keys."
+msgstr ""
+
+#: src/Rest/DashboardController.php:389
+msgid "This alert cannot be dismissed."
+msgstr ""
+
+#: src/Rest/FeedsController.php:285
+#: src/Rest/FeedsController.php:352
+#: src/Rest/FeedsController.php:408
+#: src/Rest/FeedsController.php:440
+#: src/Rest/FeedsController.php:488
+msgid "Feed not found."
+msgstr ""
+
+#: src/Rest/FeedsController.php:326
+msgid "Feed was saved but could not be retrieved."
+msgstr ""
+
+#: src/Rest/FeedsController.php:384
+msgid "Feed was updated but could not be retrieved."
+msgstr ""
+
+#: src/Rest/FeedsController.php:419
+msgid "Feed was published but could not be retrieved."
+msgstr ""
+
+#: src/Rest/FeedsController.php:449
+msgid "Feed could not be duplicated."
+msgstr ""
+
+#: src/Rest/FeedsController.php:467
+msgid "Feed was duplicated but could not be retrieved."
+msgstr ""
+
+#. translators: %s: account name
+#: src/Rest/FeedsController.php:543
+#, php-format
+msgid "%s feed"
+msgstr ""
+
+#. translators: %s: comma-separated parameter names
+#: src/Rest/KnownParams.php:42
+#, php-format
+msgid "Unknown parameter(s): %s"
+msgstr ""
+
+#: src/Rest/Permissions.php:32
+msgid "You must be logged in to access this endpoint."
+msgstr ""
+
+#: src/Rest/Permissions.php:40
+msgid "You do not have permission to access this endpoint."
+msgstr ""
+
+#: src/Rest/SourcesController.php:173
+#: src/Rest/SourcesController.php:202
+#: src/Rest/SourcesController.php:270
+msgid "Source not found."
+msgstr ""
+
+#: templates/empty.php:22
+msgid "Media is being downloaded — your posts will appear shortly."
+msgstr ""
+
+#: templates/empty.php:24
+msgid "This feed has no posts yet. Posts will appear after the first background fetch."
+msgstr ""
+
+#. translators: %s: account name
+#: templates/feed.php:143
+#: templates/header.php:211
+#, php-format
+msgid "Follow %s"
+msgstr ""
+
+#: templates/feed.php:152
+#: templates/header.php:147
+msgid "Follow"
+msgstr ""
+
+#: templates/feed.php:191
+msgid "Load more posts"
+msgstr ""
+
+#: templates/header.php:83
+#: build/admin.js:10
+msgid "Facebook Page"
+msgstr ""
+
+#. translators: network name
+#: templates/header.php:142
+msgid "Follow on Instagram"
+msgstr ""
+
+#. translators: network name
+#: templates/header.php:145
+msgid "Follow on Facebook"
+msgstr ""
+
+#: templates/header.php:185
+msgid "followers"
+msgstr ""
+
+#: templates/header.php:188
+msgid "posts"
+msgstr ""
+
+#: templates/layouts/carousel.php:21
+msgid "Post carousel"
+msgstr ""
+
+#: templates/layouts/carousel.php:25
+msgid "Previous"
+msgstr ""
+
+#: templates/layouts/carousel.php:30
+msgid "Posts, use the arrow keys to scroll"
+msgstr ""
+
+#: templates/layouts/carousel.php:50
+msgid "Next"
+msgstr ""
+
+#. translators: %s: Instagram/social handle
+#: templates/post.php:50
+#, php-format
+msgid "Post by @%s"
+msgstr ""
+
+#: templates/post.php:51
+msgid "Social media post"
+msgstr ""
+
+#. translators: %s: number of likes, e.g. "1.2k"
+#: templates/post.php:60
+#, php-format
+msgid "%s likes"
+msgstr ""
+
+#. translators: %s: number of comments, e.g. "234"
+#: templates/post.php:64
+#, php-format
+msgid "%s comments"
+msgstr ""
+
+#: templates/post.php:133
+msgid "Watch on Instagram"
+msgstr ""
+
+#: templates/post.php:134
+msgid "Watch on Facebook"
+msgstr ""
+
+#: templates/post.php:134
+msgid "Watch video"
+msgstr ""
+
+#: templates/post.php:137
+msgid "View on Instagram"
+msgstr ""
+
+#: templates/post.php:138
+msgid "View on Facebook"
+msgstr ""
+
+#: templates/post.php:138
+msgid "View post"
+msgstr ""
+
+#: templates/post.php:229
+#: build/admin.js:36
+msgid "Downloading image…"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:52
+msgid "Dashboard"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:11
+#: build/admin.js:25
+#: build/admin.js:32
+msgid "Feeds"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:11
+msgid "Connected Accounts"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:11
+#: build/admin.js:33
+msgid "Posts"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:32
+#: build/admin.js:72
+msgid "Settings"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Feednetic navigation"
+msgstr ""
+
+#: build/admin.js:1
+msgid "just now"
+msgstr ""
+
+#. translators: %d: number of minutes
+#: build/admin.js:2
+#, js-format
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours
+#: build/admin.js:3
+#, js-format
+msgid "%d h ago"
+msgid_plural "%d h ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#: build/admin.js:4
+#, js-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of minutes
+#: build/admin.js:5
+#, js-format
+msgid "in %d min"
+msgid_plural "in %d min"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours
+#: build/admin.js:6
+#, js-format
+msgid "in %d h"
+msgid_plural "in %d h"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#: build/admin.js:7
+#, js-format
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a future date, e.g. "Nov 20"
+#: build/admin.js:8
+#, js-format
+msgctxt "future date"
+msgid "on %s"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Retrying"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Sync issue"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Disconnected"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Active"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Retry now"
+msgstr ""
+
+#: build/admin.js:8
+#: build/admin.js:10
+#: build/admin.js:17
+#: build/admin.js:41
+msgid "Reconnect"
+msgstr ""
+
+#. translators: %s: relative time, e.g. "in 12 min", "on Nov 20"
+#: build/admin.js:9
+#, js-format
+msgid "Next try %s"
+msgstr ""
+
+#: build/admin.js:9
+#: build/admin.js:10
+msgid "Close"
+msgstr ""
+
+#: build/admin.js:9
+#: build/admin.js:10
+msgid "Cancel"
+msgstr ""
+
+#: build/admin.js:9
+#: build/admin.js:30
+msgid "Delete"
+msgstr ""
+
+#: build/admin.js:9
+msgid "Copied"
+msgstr ""
+
+#. translators: %s: keyboard shortcut, "Cmd+C" or "Ctrl+C"
+#: build/admin.js:10
+#, js-format
+msgid "Press %s"
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:20
+#: build/admin.js:30
+#: build/admin.js:32
+msgid "More actions"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Clear"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Decrease"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Increase"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Redirecting…"
+msgstr ""
+
+#: build/admin.js:10
+msgid "No Pages found. If your Page is managed in Meta Business Suite, add yourself to the Page directly as an admin, then connect again."
+msgstr ""
+
+#: build/admin.js:10
+msgid "Open the setup guide"
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:52
+msgid "Connect an account"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Choose where your posts come from. You can add more accounts later."
+msgstr ""
+
+#: build/admin.js:10
+msgid "Instagram"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Business or Creator account"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Continue with Instagram"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Personal account? Switching to Creator is free."
+msgstr ""
+
+#: build/admin.js:10
+msgid "Learn how"
+msgstr ""
+
+#: build/admin.js:10
+msgid "A Page you manage"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Continue with Facebook"
+msgstr ""
+
+#: build/admin.js:10
+msgid "You'll choose which Pages to connect on the next step."
+msgstr ""
+
+#: build/admin.js:10
+msgid "Read-only access. Feednetic never posts for you."
+msgstr ""
+
+#: build/admin.js:10
+msgid "1 Page connected"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Pages connected"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Page reconnected"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Pages reconnected"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Connect"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Pages"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Connect Pages"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Reconnect Page"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Connect 1 Page"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Choose Facebook Pages"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Pick the Pages you want to show posts from."
+msgstr ""
+
+#: build/admin.js:10
+msgid "Logged in to Facebook"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Use another account"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Loading pages…"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Failed to load pages. Please try again."
+msgstr ""
+
+#: build/admin.js:10
+msgid "Already connected"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Don't see a Page? Make sure you're an admin of it and that you selected it in the Facebook window."
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:33
+#: build/admin.js:52
+msgid "Try again"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Connecting…"
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:20
+msgid "Never"
+msgstr ""
+
+#. translators: %s: account name
+#: build/admin.js:11
+#, js-format
+msgid "%s removed"
+msgstr ""
+
+#: build/admin.js:11
+#: build/admin.js:30
+#: build/admin.js:52
+msgid "Refresh scheduled"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Instagram and Facebook accounts your feeds pull posts from."
+msgstr ""
+
+#: build/admin.js:11
+msgid "+ Connect account"
+msgstr ""
+
+#: build/admin.js:11
+#: build/admin.js:34
+msgid "Account"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Last sync"
+msgstr ""
+
+#: build/admin.js:11
+#: build/admin.js:25
+#: build/admin.js:29
+msgid "Status"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Connect your first account"
+msgstr ""
+
+#. translators: %d: number of connected accounts
+#. translators: %d: number of accounts connected to a feed
+#: build/admin.js:12
+#: build/admin.js:14
+#: build/admin.js:22
+#: build/admin.js:56
+#, js-format
+msgid "%d account"
+msgid_plural "%d accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: relative time, e.g. "in 12 min", "in 3 h"
+#. translators: %s: relative time, e.g. "in 58 min"
+#. translators: %s: relative time, e.g. "in 18 min", "in 3 h"
+#: build/admin.js:13
+#: build/admin.js:15
+#: build/admin.js:18
+#: build/admin.js:65
+#, js-format
+msgid "Next sync %s"
+msgstr ""
+
+#. translators: %s: account name
+#: build/admin.js:16
+#, js-format
+msgid "Remove %s?"
+msgstr ""
+
+#. translators: %s: feed names list
+#: build/admin.js:17
+#, js-format
+msgid "It's used in %s. Its posts will disappear from those feeds."
+msgstr ""
+
+#: build/admin.js:17
+msgid "This account has no feeds attached to it."
+msgstr ""
+
+#: build/admin.js:17
+msgid "Remove"
+msgstr ""
+
+#: build/admin.js:17
+#: build/admin.js:72
+msgid "Account connected"
+msgstr ""
+
+#: build/admin.js:17
+msgid "View posts"
+msgstr ""
+
+#: build/admin.js:18
+msgid "No sync scheduled"
+msgstr ""
+
+#. translators: %s: date and time of the last sync
+#: build/admin.js:19
+#, js-format
+msgid "Last sync: %s"
+msgstr ""
+
+#. translators: %d: number of feeds using this account
+#. translators: %d: number of feeds
+#: build/admin.js:20
+#: build/admin.js:27
+#, js-format
+msgid "%d feed"
+msgid_plural "%d feeds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:20
+msgid "Waiting for the network's rate limit"
+msgstr ""
+
+#: build/admin.js:20
+msgid "Refresh now"
+msgstr ""
+
+#: build/admin.js:20
+msgid "It isn't placed on any page yet."
+msgstr ""
+
+#: build/admin.js:20
+msgid "and"
+msgstr ""
+
+#. translators: %s: comma-separated list of page titles
+#: build/admin.js:21
+#, js-format
+msgid "It's on %s. Those pages will show nothing."
+msgstr ""
+
+#: build/admin.js:21
+#: build/admin.js:30
+#: build/admin.js:54
+msgid "Carousel"
+msgstr ""
+
+#: build/admin.js:21
+#: build/admin.js:30
+#: build/admin.js:54
+msgid "Grid"
+msgstr ""
+
+#: build/admin.js:22
+#: build/admin.js:25
+msgid "Connect an account first"
+msgstr ""
+
+#. translators: %s: feed name
+#: build/admin.js:23
+#: build/admin.js:32
+#, js-format
+msgid "\"%s\" deleted"
+msgstr ""
+
+#. translators: %s: feed name
+#: build/admin.js:24
+#, js-format
+msgid "\"%s\" created as draft"
+msgstr ""
+
+#. translators: %s: feed name
+#: build/admin.js:25
+#, js-format
+msgid "\"%s\" published"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Create feeds and place them anywhere on your site."
+msgstr ""
+
+#: build/admin.js:25
+msgid "+ New feed"
+msgstr ""
+
+#: build/admin.js:25
+#: build/admin.js:29
+msgid "Updated"
+msgstr ""
+
+#: build/admin.js:25
+msgid "You need at least one connected Instagram or Facebook account before you can create a feed."
+msgstr ""
+
+#: build/admin.js:25
+#: build/admin.js:52
+msgid "Create your first feed"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Combine one or more accounts, choose a layout, and place the feed anywhere on your site."
+msgstr ""
+
+#. translators: 1: feeds shown, 2: all feeds
+#: build/admin.js:26
+#, js-format
+msgid "%1$d of %2$d feed"
+msgid_plural "%1$d of %2$d feeds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:27
+msgid "Feeds pages"
+msgstr ""
+
+#: build/admin.js:27
+msgid "Previous page"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages
+#: build/admin.js:28
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: build/admin.js:28
+msgid "Next page"
+msgstr ""
+
+#: build/admin.js:28
+msgid "Filter feeds by status"
+msgstr ""
+
+#: build/admin.js:28
+msgid "All"
+msgstr ""
+
+#: build/admin.js:28
+#: build/admin.js:30
+#: build/admin.js:53
+msgid "Published"
+msgstr ""
+
+#: build/admin.js:28
+#: build/admin.js:30
+#: build/admin.js:53
+#: build/block.js:1
+msgid "Draft"
+msgstr ""
+
+#: build/admin.js:28
+msgid "Search feeds"
+msgstr ""
+
+#: build/admin.js:28
+msgid "Search feeds by name"
+msgstr ""
+
+#. translators: %s: search text
+#: build/admin.js:29
+#, js-format
+msgid "No feeds match \"%s\"."
+msgstr ""
+
+#: build/admin.js:29
+msgid "No draft feeds."
+msgstr ""
+
+#: build/admin.js:29
+msgid "No published feeds."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Show all"
+msgstr ""
+
+#: build/admin.js:29
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: feed name
+#: build/admin.js:30
+#: build/admin.js:33
+#, js-format
+msgid "Delete \"%s\"?"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Edit"
+msgstr ""
+
+#: build/admin.js:30
+#: build/admin.js:32
+msgid "Publish"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Duplicate"
+msgstr ""
+
+#: build/admin.js:30
+#: build/admin.js:32
+#: build/admin.js:41
+#: build/admin.js:52
+msgid "Copy shortcode"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Cancel rename"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Confirm rename"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Click to rename"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Desktop (1200px)"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Tablet (768px)"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Mobile (390px)"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Preview device"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Select at least one account to publish this feed."
+msgstr ""
+
+#: build/admin.js:30
+#: build/admin.js:57
+msgid "Accounts"
+msgstr ""
+
+#: build/admin.js:30
+#: build/admin.js:57
+msgid "No accounts connected yet."
+msgstr ""
+
+#: build/admin.js:30
+msgid "+ Connect another account"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Hide Facebook profile and cover photo updates"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Only applies to Facebook pages."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Layout"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Slides visible"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Columns"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Set per device using the preview switcher."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Number of posts"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Open posts in lightbox"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Include text-only posts"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Show link shares and plain-text posts in the feed."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Header"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Show follower count"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Show bio"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Buttons"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Show Follow button"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Shown in the header, or under the feed when the header is off."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Show Load more button"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Not used in carousel"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Classic"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Templates"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Customized"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Reset to template"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Gap between posts"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Corner radius"
+msgstr ""
+
+#: build/admin.js:30
+msgid "To add your own styles, use Appearance → Customize → Additional CSS (or the Site Editor’s Styles)."
+msgstr ""
+
+#: build/admin.js:30
+msgid "This feed’s CSS class:"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Save the feed to get its CSS class."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Fonts and colors follow your theme."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Loading preview…"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Live preview"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Select an account in the Content tab."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Preview failed to load."
+msgstr ""
+
+#: build/admin.js:30
+#: build/admin.js:41
+msgid "Retry"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Posts are on their way — the first sync can take a minute."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Feed preview"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Content"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Style"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Any [feednetic] shortcode or Feednetic block that shows this feed will stop showing it. This can't be undone."
+msgstr ""
+
+#. translators: %s: comma-separated page titles
+#: build/admin.js:31
+#, js-format
+msgid "It is placed on: %s."
+msgstr ""
+
+#: build/admin.js:31
+#: build/admin.js:54
+msgid "(no title)"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Feed updated"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Feed published"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Shortcode copied"
+msgstr ""
+
+#: build/admin.js:32
+#: build/admin.js:72
+msgid "Saved"
+msgstr ""
+
+#: build/admin.js:32
+#: build/admin.js:72
+msgid "Saving…"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Update"
+msgstr ""
+
+#: build/admin.js:32
+#: build/admin.js:72
+msgid "Unsaved changes"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Save draft"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Publishing…"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Switch to draft"
+msgstr ""
+
+#: build/admin.js:32
+#: build/admin.js:33
+msgid "Delete feed"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Preview"
+msgstr ""
+
+#: build/admin.js:33
+msgid "Deleting…"
+msgstr ""
+
+#: build/admin.js:33
+#: build/admin.js:72
+msgid "Leave without saving?"
+msgstr ""
+
+#: build/admin.js:33
+#: build/admin.js:72
+msgid "Your unsaved changes will be lost."
+msgstr ""
+
+#: build/admin.js:33
+#: build/admin.js:72
+msgid "Leave"
+msgstr ""
+
+#: build/admin.js:33
+msgid "Posts synced from your connected accounts."
+msgstr ""
+
+#: build/admin.js:33
+msgid "No accounts connected"
+msgstr ""
+
+#: build/admin.js:33
+msgid "Connect an Instagram or Facebook account to manage its posts."
+msgstr ""
+
+#: build/admin.js:33
+#: build/admin.js:52
+#: build/admin.js:57
+msgid "Connect account"
+msgstr ""
+
+#: build/admin.js:33
+msgid "Couldn't load posts"
+msgstr ""
+
+#: build/admin.js:33
+msgid "Loading…"
+msgstr ""
+
+#: build/admin.js:33
+msgid "Load more"
+msgstr ""
+
+#. translators: 1: number of posts shown, 2: total number of posts
+#: build/admin.js:34
+#, js-format
+msgid "Showing %1$d of %2$d post"
+msgid_plural "Showing %1$d of %2$d posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:34
+msgid "Hide text-only posts"
+msgstr ""
+
+#: build/admin.js:34
+#: build/admin.js:35
+msgid "Sync now"
+msgstr ""
+
+#: build/admin.js:34
+#: build/admin.js:35
+msgid "Syncing…"
+msgstr ""
+
+#. translators: %s: relative time, e.g. "12 min ago", "1 day ago"
+#: build/admin.js:35
+#, js-format
+msgid "Synced %s"
+msgstr ""
+
+#: build/admin.js:35
+#: build/admin.js:64
+msgid "Not synced yet"
+msgstr ""
+
+#: build/admin.js:35
+msgid "No posts match this filter."
+msgstr ""
+
+#: build/admin.js:35
+msgid "Sync failed"
+msgstr ""
+
+#: build/admin.js:35
+msgid "Posts are on their way…"
+msgstr ""
+
+#: build/admin.js:35
+msgid "We're fetching posts from this account. They'll show up here shortly."
+msgstr ""
+
+#: build/admin.js:35
+msgid "Shown in feeds with text-only posts enabled."
+msgstr ""
+
+#: build/admin.js:35
+msgid "Not shown in feeds unless \"Include text-only posts\" is on."
+msgstr ""
+
+#. translators: %d: number of images in the post
+#: build/admin.js:36
+#, js-format
+msgid "Carousel, %d item"
+msgid_plural "Carousel, %d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:36
+msgid "Text only"
+msgstr ""
+
+#: build/admin.js:36
+#: build/admin.js:63
+msgid "Likes"
+msgstr ""
+
+#: build/admin.js:36
+#: build/admin.js:63
+msgid "Comments"
+msgstr ""
+
+#: build/admin.js:36
+msgid "Image unavailable"
+msgstr ""
+
+#: build/admin.js:36
+msgid "Needs attention"
+msgstr ""
+
+#: build/admin.js:36
+#: build/admin.js:40
+msgid "Show less"
+msgstr ""
+
+#. translators: %d: number of hidden rows
+#. translators: %d: number of hidden items
+#: build/admin.js:37
+#: build/admin.js:41
+#, js-format
+msgid "Show %d more"
+msgstr ""
+
+#. translators: %s: alert text
+#: build/admin.js:38
+#: build/admin.js:40
+#, js-format
+msgid "Dismiss: %s"
+msgstr ""
+
+#: build/admin.js:38
+msgid "Hide"
+msgstr ""
+
+#: build/admin.js:38
+msgid "Show"
+msgstr ""
+
+#. translators: %s: alert text
+#: build/admin.js:39
+#, js-format
+msgid "Dismiss all: %s"
+msgstr ""
+
+#: build/admin.js:41
+#: build/block.js:1
+msgid "Edit feed"
+msgstr ""
+
+#. translators: %d: number of accounts
+#: build/admin.js:42
+#, js-format
+msgid "%d account is disconnected. Feeds using it stopped updating."
+msgid_plural "%d accounts are disconnected. Feeds using them stopped updating."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of accounts
+#: build/admin.js:43
+#, js-format
+msgid "%d account couldn't sync. Feeds using it stopped updating."
+msgid_plural "%d accounts couldn't sync. Feeds using them stopped updating."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of accounts
+#: build/admin.js:44
+#, js-format
+msgid "Access for %d account expires within 7 days."
+msgid_plural "Access for %d accounts expires within 7 days."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of feeds
+#: build/admin.js:45
+#, js-format
+msgid "%d feed is published but not on any page yet."
+msgid_plural "%d feeds are published but not on any page yet."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of feeds
+#: build/admin.js:46
+#, js-format
+msgid "%d feed has no posts to show."
+msgid_plural "%d feeds have no posts to show."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: account name
+#: build/admin.js:47
+#, js-format
+msgid "%s is disconnected: access expired or was removed. Feeds using it stopped updating."
+msgstr ""
+
+#. translators: %s: account name
+#: build/admin.js:48
+#, js-format
+msgid "%s couldn't sync. Feeds using it stopped updating."
+msgstr ""
+
+#. translators: 1: account name, 2: number of days
+#: build/admin.js:49
+#, js-format
+msgid "%1$s access expires in %2$d day."
+msgid_plural "%1$s access expires in %2$d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of images
+#: build/admin.js:50
+#, js-format
+msgid "%d image couldn't be processed."
+msgid_plural "%d images couldn't be processed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: feed name
+#: build/admin.js:51
+#, js-format
+msgid "%s is published but not on any page yet."
+msgstr ""
+
+#. translators: %s: feed name
+#: build/admin.js:52
+#, js-format
+msgid "%s has no posts to show."
+msgstr ""
+
+#: build/admin.js:52
+msgid "Retrying failed images…"
+msgstr ""
+
+#: build/admin.js:52
+msgid "Couldn't load the dashboard"
+msgstr ""
+
+#: build/admin.js:52
+msgid "Overview of your feeds and accounts."
+msgstr ""
+
+#: build/admin.js:52
+msgid "Instagram Business/Creator or a Facebook Page."
+msgstr ""
+
+#: build/admin.js:52
+msgid "Pick accounts, layout and style with a live preview."
+msgstr ""
+
+#: build/admin.js:52
+msgid "Creating…"
+msgstr ""
+
+#: build/admin.js:52
+msgid "Create feed"
+msgstr ""
+
+#: build/admin.js:52
+msgid "Add it to your site"
+msgstr ""
+
+#: build/admin.js:52
+msgid "Use the Feednetic block in the editor or paste the shortcode."
+msgstr ""
+
+#: build/admin.js:52
+msgid "How to add the block"
+msgstr ""
+
+#: build/admin.js:52
+msgid "We'll detect it once the page is viewed."
+msgstr ""
+
+#: build/admin.js:52
+msgid "Welcome to Feednetic"
+msgstr ""
+
+#: build/admin.js:52
+msgid "Get your first feed live in 3 steps."
+msgstr ""
+
+#: build/admin.js:52
+msgid "Setup guide"
+msgstr ""
+
+#. translators: %d: number of completed setup steps (out of 3)
+#: build/admin.js:53
+#, js-format
+msgid "%d of 3 completed"
+msgstr ""
+
+#: build/admin.js:53
+msgid "Setup progress"
+msgstr ""
+
+#: build/admin.js:53
+msgid "Need help? View the setup guide"
+msgstr ""
+
+#: build/admin.js:53
+msgid "Skip guide"
+msgstr ""
+
+#: build/admin.js:53
+msgid "Setup complete"
+msgstr ""
+
+#: build/admin.js:53
+msgid "Feednetic is ready. Manage your feeds and accounts from the dashboard."
+msgstr ""
+
+#: build/admin.js:53
+msgid "You're all set"
+msgstr ""
+
+#: build/admin.js:53
+msgid "Your account is connected and your feed is live on your site."
+msgstr ""
+
+#: build/admin.js:53
+msgid "Go to dashboard"
+msgstr ""
+
+#: build/admin.js:53
+msgid "Your feeds"
+msgstr ""
+
+#: build/admin.js:53
+msgid "New feed"
+msgstr ""
+
+#: build/admin.js:53
+msgid "No feeds yet. Create one to show your posts on your site."
+msgstr ""
+
+#. translators: %d: total number of feeds
+#: build/admin.js:54
+#, js-format
+msgid "View all %d feed"
+msgid_plural "View all %d feeds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:54
+#: build/admin.js:59
+msgid "View all"
+msgstr ""
+
+#. translators: %s: page or post title where the feed is embedded
+#: build/admin.js:55
+#, js-format
+msgid "on %s"
+msgstr ""
+
+#: build/admin.js:55
+msgid "In a site template"
+msgstr ""
+
+#. translators: %s: relative time, e.g. "12 min ago"
+#: build/admin.js:57
+#, js-format
+msgid "updated %s"
+msgstr ""
+
+#. translators: %s: number of new followers, e.g. +24
+#: build/admin.js:58
+#, js-format
+msgid "+%s this week"
+msgstr ""
+
+#. translators: %d: total number of connected accounts
+#: build/admin.js:59
+#, js-format
+msgid "Manage all %d account"
+msgid_plural "Manage all %d accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: compact follower count
+#: build/admin.js:60
+#, js-format
+msgid "%s followers"
+msgstr ""
+
+#. translators: %d: days remaining before access expires
+#: build/admin.js:61
+#, js-format
+msgid "access expires in %d day"
+msgid_plural "access expires in %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: relative time, e.g. "12 min ago"
+#: build/admin.js:62
+#, js-format
+msgid "synced %s"
+msgstr ""
+
+#: build/admin.js:62
+msgid "Top posts this month"
+msgstr ""
+
+#. translators: %s: post caption
+#: build/admin.js:63
+#, js-format
+msgid "Open post: %s (opens in a new tab)"
+msgstr ""
+
+#: build/admin.js:63
+msgid "Open post (opens in a new tab)"
+msgstr ""
+
+#. translators: %s: relative time, e.g. "12 min ago"
+#: build/admin.js:64
+#, js-format
+msgid "Last sync %s"
+msgstr ""
+
+#. translators: %s: number of posts
+#: build/admin.js:66
+#, js-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: size, e.g. "38 MB"
+#: build/admin.js:67
+#, js-format
+msgid "%s of images"
+msgstr ""
+
+#: build/admin.js:67
+msgid "< 1 MB"
+msgstr ""
+
+#. translators: %s: size in gigabytes
+#: build/admin.js:68
+#, js-format
+msgid "%s GB"
+msgstr ""
+
+#. translators: %d: size in megabytes
+#: build/admin.js:69
+#, js-format
+msgid "%d MB"
+msgstr ""
+
+#: build/admin.js:69
+msgid "1 hour"
+msgstr ""
+
+#. translators: %d: number of hours
+#: build/admin.js:70
+#, js-format
+msgid "%d hours"
+msgstr ""
+
+#. translators: %d: number of minutes
+#: build/admin.js:71
+#, js-format
+msgid "%d minutes"
+msgstr ""
+
+#: build/admin.js:71
+msgid "Settings saved"
+msgstr ""
+
+#. translators: %d: number of images queued
+#: build/admin.js:72
+#, js-format
+msgid "%d images queued for re-download."
+msgstr ""
+
+#: build/admin.js:72
+msgid "No images found to re-download."
+msgstr ""
+
+#: build/admin.js:72
+msgid "How Feednetic syncs and stores your posts."
+msgstr ""
+
+#: build/admin.js:72
+msgid "Save"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Sync"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Check for new posts every"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Posts kept per account"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Older posts are removed automatically."
+msgstr ""
+
+#: build/admin.js:72
+msgid "Data"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Re-download images"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Downloads all post images again. Takes a few minutes."
+msgstr ""
+
+#: build/admin.js:72
+msgid "Queueing…"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Re-download"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Delete all data when the plugin is deleted"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Removes accounts, feeds, posts and images. This can't be undone."
+msgstr ""
+
+#: build/admin.js:72
+msgid "Save settings"
+msgstr ""
+
+#: build/admin.js:72
+msgid "All changes saved"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Re-download all images?"
+msgstr ""
+
+#: build/admin.js:72
+msgid "All locally cached images will be queued for re-download. This may take a few minutes."
+msgstr ""
+
+#: build/admin.js:72
+msgid "Feednetic Pro"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Adds several accounts in one feed, all presets, hide & pin posts, keyword and hashtag filters, shoppable links, likes and comments on hover and AJAX loading."
+msgstr ""
+
+#: build/admin.js:72
+msgid "Learn about Feednetic Pro"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Connection failed. Please try again."
+msgstr ""
+
+#: build/block.js:1
+msgid "Could not load feeds."
+msgstr ""
+
+#: build/block.js:1
+msgid "No feeds found. Create one first."
+msgstr ""
+
+#: build/block.js:1
+msgid "Create a new feed"
+msgstr ""
+
+#: build/block.js:1
+msgid "— Choose a feed —"
+msgstr ""
+
+#: build/block.js:1
+msgid "Choose a feed to display."
+msgstr ""
+
+#: build/block.js:1
+msgid "This Feednetic feed is a draft. Publish it to show it here."
+msgstr ""
+
+#: assets/src/block/block.json
+#: build/block.json
+msgctxt "block title"
+msgid "Feednetic Feed"
+msgstr ""
+
+#: assets/src/block/block.json
+#: build/block.json
+msgctxt "block description"
+msgid "Show an Instagram or Facebook feed."
+msgstr ""
+
+#: assets/src/block/block.json
+#: build/block.json
+msgctxt "block keyword"
+msgid "instagram"
+msgstr ""
+
+#: assets/src/block/block.json
+#: build/block.json
+msgctxt "block keyword"
+msgid "facebook"
+msgstr ""
+
+#: assets/src/block/block.json
+#: build/block.json
+msgctxt "block keyword"
+msgid "feed"
+msgstr ""
+
+#: assets/src/block/block.json
+#: build/block.json
+msgctxt "block keyword"
+msgid "social"
+msgstr ""
+
+#: assets/src/block/block.json
+#: build/block.json
+msgctxt "block keyword"
+msgid "gallery"
+msgstr ""

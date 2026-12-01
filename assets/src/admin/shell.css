@@ -1,0 +1,114 @@
+/* ── App root ─────────────────────────────────────────────────────────────── */
+
+.feednetic-app {
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - 32px); /* fill at least full content area */
+	background: var(--fn-bg);
+	font-family: var(--fn-font-body);
+	font-size: 14px;
+	line-height: 1.57;
+	color: var(--fn-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ── Tab bar ──────────────────────────────────────────────────────────────── */
+
+.fn-tabbar {
+	background: #fff;
+	border-bottom: 1px solid var(--fn-border);
+	flex-shrink: 0;
+	/* Stick below WP admin bar (32px desktop) when page scrolls */
+	position: sticky;
+	top: 32px;
+	z-index: 100;
+}
+
+.fn-tabbar__inner {
+	display: flex;
+	align-items: stretch;
+	padding: 0 24px;
+	/* Horizontal scroll on narrow viewports without showing scrollbar */
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.fn-tabbar__inner::-webkit-scrollbar {
+	display: none;
+}
+
+.fn-tab {
+	display: inline-flex;
+	align-items: center;
+	height: var(--fn-tabbar-height);
+	padding: 0 16px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--fn-text-muted);
+	background: none;
+	border: none;
+	/* Bottom border provides the active underline; sits flush with bar border */
+	border-bottom: 2px solid transparent;
+	margin-bottom: -1px;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: color var(--fn-transition), border-color var(--fn-transition);
+	flex-shrink: 0;
+}
+
+.fn-tab:hover {
+	color: var(--fn-text);
+}
+
+.fn-tab--active {
+	color: var(--fn-primary-text);
+	border-bottom-color: var(--fn-accent);
+	font-weight: 600;
+}
+
+/* ── Main content area ────────────────────────────────────────────────────── */
+
+.fn-main {
+	flex: 1;
+	/* The document scrolls (WP admin shell), not this element. "clip" hides
+	   horizontal overflow without creating a scroll container, so
+	   position: sticky children (settings save bar) stick to the viewport. */
+	overflow-x: clip;
+	overflow-y: visible;
+}
+
+/* Editor: fixed height so panel + canvas can fill remaining space */
+.fn-main--editor {
+	height: calc(100vh - 32px - var(--fn-tabbar-height));
+	overflow: hidden;
+	flex: none;
+}
+
+.fn-page {
+	padding: 32px 40px;
+}
+
+.fn-page--full {
+	padding: 0;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+/* WP admin bar is 46px and position: absolute below 782px */
+@media (max-width: 782px) {
+	.feednetic-app {
+		min-height: calc(100vh - 46px);
+	}
+
+	.fn-tabbar {
+		top: 46px;
+	}
+
+	.fn-main--editor {
+		height: calc(100vh - 46px - var(--fn-tabbar-height));
+	}
+
+	.fn-page {
+		padding: 20px 16px;
+	}
+}

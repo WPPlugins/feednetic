@@ -1,0 +1,28 @@
+{
+  "name": "@feednetic/plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Feednetic WordPress plugin — JS/CSS build",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "lint": "wp-scripts lint-js assets/src",
+    "test:e2e": "../node_modules/.bin/playwright test --config=playwright.config.ts",
+    "test:unit": "wp-scripts test-unit-js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@wordpress/e2e-test-utils-playwright": "^3.2.0",
+    "@wordpress/scripts": "^37.1.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "@tanstack/react-query": "^5.107.1",
+    "@wordpress/element": "*",
+    "@wordpress/i18n": "*",
+    "lucide-react": "^1.72.0"
+  }
+}

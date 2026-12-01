@@ -1,0 +1,510 @@
+/* ── Posts screen (UI-7) ──────────────────────────────────────────────────── */
+
+/* Account select */
+
+.fn-account-select__trigger {
+	/* Same look as every admin dropdown (.fn-select-custom__trigger in
+	   components.css): 1px border, control radius, no shadow. 36px like the
+	   other controls in the Posts toolbar. */
+	box-sizing: border-box;
+	height: 36px;
+	min-width: 160px;
+	padding: 0 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: var(--fn-surface);
+	border: 1px solid var(--fn-border);
+	border-radius: var(--fn-radius-control);
+	box-shadow: none;
+	font-family: var(--fn-font-body);
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--fn-text);
+	cursor: pointer;
+	transition: border-color var(--fn-transition);
+}
+
+.fn-account-select__trigger:hover { border-color: var(--fn-primary); }
+.fn-account-select__trigger:focus-visible,
+.fn-account-select__trigger[aria-expanded="true"] {
+	border-color: var(--fn-primary);
+	outline: 2px solid var(--fn-primary-ring);
+	outline-offset: 1px;
+}
+
+.fn-account-select__name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The trigger's width = the widest option: all options share one grid cell,
+   only the selected one is visible. On a narrow screen the trigger may shrink;
+   names then truncate with "…" and the status label stays visible. */
+.fn-account-select__trigger { max-width: 100%; }
+.fn-account-select__value {
+	display: grid;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.fn-account-select__value-row {
+	grid-area: 1 / 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+.fn-account-select__value-row[data-selected="false"] { visibility: hidden; }
+.fn-account-select__value-row .fn-account-select__name { flex: 0 1 auto; }
+
+.fn-account-select__chevron { color: var(--fn-text-subtle); flex-shrink: 0; }
+
+/* Account status from the shared mapping (non-active only). */
+.fn-account-select__status {
+	flex-shrink: 0;
+	font-size: 11px;
+	font-weight: 600;
+}
+.fn-account-select__status--amber { color: var(--fn-warning-text); }
+.fn-account-select__status--red   { color: var(--fn-danger-dot); }
+.fn-account-select__trigger .fn-account-select__chevron { margin-left: auto; }
+
+/*
+ * Menu = the trigger: exactly its width and left-aligned with it (inline style
+ * from AccountSelect). Rows are 36px like the trigger, with the same 12px
+ * horizontal padding (+ the same 1px border), 24px avatar and 14px text, so a
+ * row's avatar and name sit exactly under the trigger's; a name that does not
+ * fit truncates with "…", the status label stays visible.
+ */
+.fn-account-select__menu {
+	box-sizing: border-box;
+	list-style: none;
+	margin: 0;
+	padding: 4px 0;
+	max-height: 320px;
+	overflow-y: auto;
+	background: var(--fn-surface);
+	border: 1px solid var(--fn-border);
+	border-radius: var(--fn-radius-card);
+	box-shadow: var(--fn-shadow-2);
+}
+
+.fn-account-select__option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 12px;
+	font-family: var(--fn-font-body);
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--fn-text);
+	cursor: pointer;
+}
+
+.fn-account-select__option:hover,
+.fn-account-select__option:focus-visible {
+	background: var(--fn-surface-muted);
+	outline: none;
+}
+
+.fn-account-select__option:focus-visible { box-shadow: inset 0 0 0 2px var(--fn-primary-ring); }
+.fn-account-select__check { color: var(--fn-primary-text); flex-shrink: 0; }
+
+/* Controls row */
+
+/* Toolbar row inside the Posts list card (shared .fn-list-toolbar). */
+.fn-posts-controls .fn-list-toolbar__end { min-height: 36px; }
+
+.fn-posts-card > .fn-posts { padding: 16px; }
+
+/* One toolbar row: add-on filters (e.g. Pro "All / Visible / Hidden") size to
+   their content and match the account picker's 36px height instead of
+   stretching to a full-width row of their own. */
+.fn-posts-controls .fn-list-toolbar__start .fn-select-custom {
+	width: auto;
+	min-width: 140px;
+}
+
+.fn-posts-controls .fn-list-toolbar__start .fn-select-custom__trigger {
+	height: 36px;
+}
+
+.fn-posts-filter-text {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--fn-text-subtle);
+	cursor: pointer;
+	user-select: none;
+}
+
+.fn-posts-filter-text input[type="checkbox"] {
+	margin: 0;
+	cursor: pointer;
+	accent-color: var(--fn-primary-text);
+}
+
+.fn-posts-synced {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--fn-text-subtle);
+}
+
+.fn-posts-synced--btn {
+	background: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.fn-posts-synced--btn:hover:not(:disabled) {
+	color: var(--fn-text);
+}
+
+.fn-posts-synced--btn:disabled {
+	cursor: default;
+}
+
+@keyframes fn-spin {
+	to { transform: rotate(360deg); }
+}
+
+.fn-spin {
+	animation: fn-spin 0.8s linear infinite;
+}
+
+/* Grid — columns respond to the container, not the viewport. */
+
+.fn-posts {
+	container-type: inline-size;
+	container-name: fn-posts;
+}
+
+.fn-posts-grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	gap: 14px;
+}
+
+@container fn-posts ( min-width: 480px ) {
+	.fn-posts-grid { grid-template-columns: repeat( 3, minmax( 0, 1fr ) ); }
+}
+
+@container fn-posts ( min-width: 640px ) {
+	.fn-posts-grid { grid-template-columns: repeat( 4, minmax( 0, 1fr ) ); }
+}
+
+@container fn-posts ( min-width: 800px ) {
+	.fn-posts-grid { grid-template-columns: repeat( 5, minmax( 0, 1fr ) ); }
+}
+
+@container fn-posts ( min-width: 960px ) {
+	.fn-posts-grid { grid-template-columns: repeat( 6, minmax( 0, 1fr ) ); }
+}
+
+/* Card */
+
+.fn-pcard,
+.fn-pskel {
+	display: flex;
+	flex-direction: column;
+	background: var(--fn-surface);
+	border-radius: var(--fn-radius-card);
+	box-shadow: var(--fn-shadow-1);
+	overflow: hidden;
+	transition: box-shadow var(--fn-transition);
+}
+
+.fn-pcard:hover,
+.fn-pcard:focus-within { box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); }
+
+.fn-pcard__media {
+	position: relative;
+	aspect-ratio: 1;
+	background: var(--fn-neutral-bg);
+	overflow: hidden;
+}
+
+.fn-pcard__skeleton { aspect-ratio: 1; width: 100%; }
+
+.fn-pcard__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 300ms ease;
+}
+
+.fn-pcard:hover .fn-pcard__img { transform: scale( 1.05 ); }
+
+.fn-pcard__placeholder {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--fn-neutral-dot);
+}
+
+.fn-pcard__text {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	padding: 12px;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 6;
+	overflow: hidden;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--fn-text);
+	background: var(--fn-surface-muted);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+/* Badges over the media */
+
+.fn-pcard__badge {
+	position: absolute;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background: color-mix( in srgb, var(--fn-inverse-surface) 75%, transparent );
+	color: var(--fn-inverse-on);
+	pointer-events: none;
+}
+
+.fn-pcard__badge--play {
+	top: 8px;
+	left: 8px;
+	width: 24px;
+	height: 24px;
+	justify-content: center;
+	border-radius: var(--fn-radius-pill);
+}
+
+.fn-pcard__badge--count {
+	bottom: 8px;
+	left: 8px;
+	padding: 2px 8px;
+	border-radius: var(--fn-radius-pill);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+/* Body */
+
+.fn-pcard__body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 10px 8px;
+}
+
+/* Actions row: same place on every card (pinned to the bottom), thin divider. */
+.fn-pcard__footer {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	margin-top: auto;
+	min-height: 32px;
+	padding: 4px 10px;
+	border-top: 1px solid var(--fn-border);
+	font-size: 12px;
+	line-height: 16px;
+}
+
+.fn-pcard__caption {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 16px;
+	color: var(--fn-text);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fn-pcard__meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--fn-text-subtle);
+}
+
+.fn-pcard__metrics {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.fn-pcard__metric {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.fn-btn--xs {
+	height: 24px;
+	padding: 0 8px;
+	font-size: 11px;
+}
+
+/* Link card (link-share posts without a preview image) */
+
+.fn-pcard__link-card {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 12px 32px; /* bottom padding clears the text-only badge */
+	background: var(--fn-surface-muted);
+	overflow: hidden;
+}
+
+.fn-pcard__link-domain {
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--fn-text-subtle);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fn-pcard__link-title {
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--fn-text);
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+.fn-pcard__link-message {
+	margin: 0;
+	font-size: 11px;
+	line-height: 1.45;
+	color: var(--fn-text-subtle);
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+/* "Text only" badge — absolute bottom-left of the media area */
+
+.fn-pcard__text-only-wrap {
+	position: absolute;
+	bottom: 8px;
+	left: 8px;
+	z-index: 1;
+}
+
+.fn-pcard__text-badge {
+	display: inline-block;
+	padding: 2px 6px;
+	border-radius: var(--fn-radius-pill);
+	background: var(--fn-neutral-bg);
+	border: 1px solid var(--fn-border);
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: var(--fn-text-subtle);
+	cursor: default;
+	white-space: nowrap;
+}
+
+/* Image still downloading: spinner + "Downloading image…" (polled every 10 s) */
+
+.fn-pcard__processing {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 8px;
+	background: var(--fn-surface-muted);
+	color: var(--fn-text-subtle);
+	font-size: 11px;
+	line-height: 1.3;
+	text-align: center;
+}
+
+.fn-pcard__spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	opacity: 0.7;
+	animation: fn-spin 0.9s linear infinite;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.fn-pcard__spinner { animation-duration: 2.5s; }
+}
+
+/* Image unavailable (media download failed) — admin-only indicator */
+
+.fn-pcard__unavailable {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	color: var(--fn-text-subtle);
+	font-size: 11px;
+	background: var(--fn-surface-muted);
+}
+
+/* Footer */
+
+.fn-posts-footer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 24px 0 8px;
+}
+
+.fn-posts-footer__count {
+	font-size: 12px;
+	color: var(--fn-text-subtle);
+}
+
+@media ( max-width: 600px ) {
+	.fn-posts-controls .fn-list-toolbar__start,
+	.fn-posts-controls .fn-list-toolbar__end { width: 100%; flex: 1 1 100%; margin-left: 0; }
+	.fn-posts-controls .fn-list-toolbar__start > * { flex: 1 1 140px; min-width: 0; }
+	.fn-posts-controls .fn-list-toolbar__start .fn-account-select__trigger { width: 100%; min-width: 0; }
+	.fn-posts-controls .fn-list-toolbar__end { justify-content: space-between; }
+	.fn-posts-card > .fn-posts { padding: 12px; }
+}

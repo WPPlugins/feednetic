@@ -1,0 +1,102 @@
+/* Feednetic design tokens — scoped to .feednetic-app */
+.feednetic-app {
+	/* ── Primary palette ──────────────────────────────────────────────────── */
+	--fn-primary:           #F1592A;   /* primary buttons, selected borders */
+	--fn-primary-hover:     #D9481C;
+	--fn-primary-active:    #BF3E17;
+	--fn-primary-soft:      #FDE6DE;   /* selected fills, soft backgrounds */
+	--fn-primary-ring:      rgba(241, 89, 42, 0.35);   /* focus rings */
+	--fn-on-primary:        #FFFFFF;   /* text on primary-filled surfaces */
+	--fn-primary-text:      #C2410C;   /* links / active labels on white (4.5:1 AA) */
+	--fn-accent:            #F1592A;   /* tabs active, toggle-on, sliders, checkboxes */
+
+	/* Nav active */
+	--fn-nav-active-bg:     #FEE8DC;
+	--fn-nav-active-text:   #7A1D00;
+	--fn-nav-hover-bg:      #F3F3F5;
+
+	/* ── Ink (dark buttons, headings) ─────────────────────────────────────── */
+	--fn-ink:               #16141E;
+
+	/* ── Surfaces ─────────────────────────────────────────────────────────── */
+	--fn-bg:                #F7F7F9;
+	--fn-surface:           #FFFFFF;
+	--fn-surface-muted:     #F9FAFB;
+	--fn-border:            #E5E7EB;
+
+	/* ── Field labels (editor, settings controls) ─────────────────────────── */
+	--fn-label-size:        13px;      /* Stitch editor: text-[13px] */
+	--fn-label-weight:      500;       /* font-medium */
+
+	/* ── Text ─────────────────────────────────────────────────────────────── */
+	--fn-text:              #1A1C1D;
+	--fn-text-strong:       #111827;   /* gray-900 / section headings */
+	--fn-text-secondary:    #4A4455;   /* on-surface-variant / nav items, table headers */
+	--fn-text-muted:        #6B7280;   /* gray-500 / tab labels, icon buttons */
+	--fn-text-subtle:       #7B7486;   /* outline / version text, feed meta */
+
+	/* ── Semantic colours ─────────────────────────────────────────────────── */
+	--fn-success-bg:        rgba(111,251,190,0.6);
+	--fn-success-text:      #002113;
+	--fn-success-dot:       #004B31;
+
+	--fn-warning-bg:        #FFFBEB;
+	--fn-warning-text:      #B45309;
+	--fn-warning-dot:       #F59E0B;
+
+	--fn-danger-bg:         rgba(255,218,214,0.5);
+	--fn-danger-text:       #93000A;
+	--fn-danger-dot:        #BA1A1A;
+
+	--fn-neutral-bg:        #F3F4F6;
+	--fn-neutral-text:      #475569;
+	--fn-neutral-dot:       #94A3B8;
+
+	/* Inverse surface (dark chips over media: badges, hide button) */
+	--fn-inverse-surface:   #2F3132;
+	--fn-inverse-on:        #F0F0F2;
+
+	/* ── Radii ────────────────────────────────────────────────────────────── */
+	--fn-radius-card:       12px;
+	--fn-radius-control:    8px;
+	--fn-radius-md:         6px;       /* rounded-md */
+	--fn-radius-sm:         4px;       /* rounded */
+	--fn-radius-pill:       9999px;
+
+	/* ── Shadows ──────────────────────────────────────────────────────────── */
+	--fn-shadow-1:          0 1px 2px 0 rgba(0,0,0,0.05);
+	--fn-shadow-2:          0 10px 25px -5px rgba(0,0,0,.08), 0 8px 10px -6px rgba(0,0,0,.04);
+	--fn-shadow-3:          0 25px 50px -12px rgba(0,0,0,0.25);
+	--fn-shadow-nav-active: 0 1px 2px 0 rgba(0,0,0,0.05);
+	--fn-backdrop:          rgba(15,23,42,0.4);
+
+	/* ── Typography ───────────────────────────────────────────────────────── */
+	--fn-font-heading:      'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--fn-font-body:         'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* ── Spacing scale (reference only) ──────────────────────────────────── */
+	--fn-space-1:           4px;
+	--fn-space-2:           8px;
+	--fn-space-3:           12px;
+	--fn-space-4:           16px;
+	--fn-space-6:           24px;
+	--fn-space-8:           32px;
+	--fn-space-10:          40px;
+	--fn-space-12:          48px;
+
+	/* ── Feed editor rhythm (every section, free and add-ons) ─────────────── */
+	--fn-editor-label-gap:  6px;       /* label → its control, hint under a control */
+	--fn-editor-item-gap:   8px;       /* items of one list (header checkboxes) */
+	--fn-editor-group-gap:  16px;      /* between control groups */
+
+	/* ── Shell ────────────────────────────────────────────────────────────── */
+	--fn-tabbar-height:     48px;
+	--fn-editor-bar-height: 56px;      /* editor header bar (h-14) */
+
+	/* ── Transition ───────────────────────────────────────────────────────── */
+	--fn-transition:        150ms ease;
+
+	/* Override WP admin theme colour so @wordpress/components uses our primary */
+	--wp-admin-theme-color:     #F1592A;
+	--wp-admin-theme-color--rgb: 241, 89, 42;
+}

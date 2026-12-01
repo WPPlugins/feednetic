@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "feednetic/feed",
+	"version": "1.0.0",
+	"title": "Feednetic Feed",
+	"category": "embed",
+	"icon": "rss",
+	"description": "Show an Instagram or Facebook feed.",
+	"keywords": [ "instagram", "facebook", "feed", "social", "gallery" ],
+	"textdomain": "feednetic",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"feedId": {
+			"type": "integer",
+			"default": 0
+		}
+	},
+	"editorScript": "file:./block.js",
+	"editorStyle": "file:./style-frontend.css"
+}
